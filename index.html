@@ -15,7 +15,7 @@ body { margin:0; font-family: Arial, 'Noto Sans KR', sans-serif; background:var(
 .kicker { font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:#64748b; font-weight:700; margin-bottom:12px; }
 .dark .kicker { color:#93c5fd; }
 h1 { font-size:54px; line-height:1.04; margin:0 0 18px; letter-spacing:-1.8px; }
-h2 { font-size:34px; line-height:1.15; margin:0 0 26px; letter-spacing:-.8px; }
+h2 { font-size:30px; line-height:1.1; margin:0 0 26px; letter-spacing:-.8px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 h3 { font-size:22px; margin:0 0 12px; }
 p { font-size:19px; line-height:1.55; color:#374151; }
 .dark p { color:#dbeafe; }
@@ -129,6 +129,7 @@ svg { max-width:100%; }
 .proof-item span { font-size:12px; color:#64748b; line-height:1.35; }
 
 </style>
+
 <style>
 .insight-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
 .metric-card{background:#fff;border:1px solid #e5e7eb;border-radius:18px;padding:18px;box-shadow:0 8px 24px rgba(15,23,42,.06)}
@@ -156,30 +157,62 @@ svg { max-width:100%; }
 </style>
 
 <style>
-section h1,
-.slide h1,
-.page h1 {
-    font-size: 42px !important;
-    line-height: 1.15 !important;
-    font-weight: 900 !important;
-    letter-spacing: -0.02em !important;
-    margin-top: 0 !important;
-    margin-bottom: 18px !important;
-    color: #0f172a !important;
+/* --- Title System Update: unified subpage hierarchy, content/graphs preserved --- */
+.slide:not(:first-child) > .kicker,
+.slide:not(:first-child) > .eyebrow {
+  font-size:13px;
+  line-height:1.2;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#64748b;
+  font-weight:800;
+  margin:0 0 12px;
 }
-
-.lead {
-    font-size: 18px !important;
-    line-height: 1.6 !important;
+.slide:not(:first-child) > h1,
+.slide:not(:first-child) > h2 {
+  font-size:34px;
+  line-height:1.16;
+  margin:0 0 20px;
+  letter-spacing:-.85px;
+  font-weight:900;
+  color:#0f172a;
+  max-width:1120px;
 }
-
-.eyebrow {
-    font-size: 13px !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.08em !important;
-    text-transform: uppercase !important;
+.slide:not(:first-child) > p.lead,
+.slide:not(:first-child) > p:not([style]) {
+  font-size:18px;
+  line-height:1.52;
+  margin:0 0 18px;
+  color:#475569;
+  max-width:1080px;
+}
+.slide:not(:first-child) h3 {
+  font-size:21px;
+  line-height:1.28;
+  font-weight:900;
+  color:#111827;
+}
+.slide:not(:first-child) .chart-title,
+.slide:not(:first-child) .visual-title {
+  font-size:17px;
+  line-height:1.25;
+  font-weight:900;
+}
+.slide:not(:first-child) .callout {
+  font-size:17px;
+  line-height:1.55;
+  font-weight:700;
+}
+/* Keep cover page visually dominant */
+.slide:first-child h1 {
+  font-size:54px;
+  line-height:1.04;
+}
+.slide:first-child .kicker {
+  font-size:13px;
 }
 </style>
+
 </head>
 <body>
 <div class="deck">
@@ -187,7 +220,7 @@ section h1,
 <div class="kicker">Executive Meeting Deck | May 2026</div>
 <h1>INNOGENE North America GTM Strategy</h1>
 <p style="font-size:24px; max-width:850px;">Amazon 실수요 데이터 기반으로 본 BallVic / 비비탱플러스의 미국 시장 진입 구조, KPI, 3-Year Revenue Path.</p>
-<div class="callout" style="margin-top:56px; max-width:940px;">핵심은 “미국에 진출할 수 있느냐”가 아니라, 브랜드 자산을 보호하면서 Amazon/D2C/B2B를 동시에 연결하는 구조로 진입할 수 있느냐임.</div>
+<div class="callout" style="margin-top:56px; max-width:940px;">핵심은 미국 진출 자체가 아니라, 브랜드 자산을 보호하며 Amazon/D2C/B2B를 동시에 연결할 수 있는 구조를 만드는 것임.</div>
 <div class="footer">Prepared for Innogene executive discussion · Source: Dive Box Amazon exports + Innogene public materials</div>
 </section>
 <section class="slide">
@@ -304,7 +337,7 @@ section h1,
 <div class="audit-note">Source: Uploaded Dive Box Excel files — hair loss.xlsx, hair care.xlsx, scalp functional care.xlsx. Revenue/Sales are source DD estimates and should be treated as directional Amazon market intelligence.</div>
 </section>
 <section class="slide">
-<div class="eyebrow">Insight 01 | Category Revenue Split</div>
+<div class="kicker">02 | Amazon Market Snapshot</div><h2>Supplement 중심 Hair Wellness 구조가 시장 매출을 리드</h2><div class="eyebrow">Supporting Analysis | Category Revenue Split</div>
 <h1>Hair Loss 시장의 실제 매출 중심은 Shampoo가 아니라 Supplement임</h1>
 <p class="lead">Hair Loss Top 48 기준, Supplement/Ingestible 카테고리가 월매출 $69.4M로 전체의 80.3%를 차지함.</p>
 <div class="two-col">
@@ -356,7 +389,7 @@ section h1,
 <div class="callout">이노진의 미국 GTM은 “BallVic 샴푸를 그대로 미국에 판매”하는 방향보다, <b>비비탱플러스 = Hair Wellness Supplement / BallVic = Scalp Functional Trust Asset</b> 구조로 설계하는 편이 Amazon 데이터와 더 잘 맞음.</div>
 </section>
 <section class="slide">
-<div class="eyebrow">Insight 02 | Category Killer Structure</div>
+<div class="kicker">03 | Brand Revenue Concentration</div><h2>Nutrafol 중심 Hair Wellness Brand가 시장을 장악</h2><div class="eyebrow">Supporting Analysis | Category Killer Structure</div>
 <h1>Nutrafol은 단일 제품이 아니라 Segmented Hair Wellness System을 판매함</h1>
 <p class="lead">Hair Loss 데이터에서 Nutrafol 5개 ASIN 합산 월매출은 $28.8M, 판매수량은 328K units로 Hair Loss Top 48의 33.4%를 차지함.</p>
 <div class="two-col">
@@ -392,21 +425,21 @@ section h1,
 <div class="callout">Nutrafol의 핵심은 “탈모약”이 아니라 Women 18–44, Women 45+, Men, refill 등 고객 상태별 루틴을 나누어 <b>고가·반복구매·subscription</b> 구조를 만든 점임. 비비탱플러스도 미국에서는 단일 제품명이 아니라 “Daily Hair Wellness Supplement / Hair Density Support” 언어로 재구성해야 함.</div>
 </section>
 <section class="slide">
-<div class="eyebrow">Insight 03 | Top ASIN Reverse Engineering</div>
+<div class="kicker">04 | Top Selling ASIN Analysis</div><h2>실제 소비자는 고가 Supplement 루틴에 지불 중</h2><div class="eyebrow">Supporting Analysis | Top ASIN Reverse Engineering</div>
 <h1>상위 ASIN을 보면 소비자는 “효능 약속 + 반복 루틴 + 신뢰 언어”에 지갑을 열고 있음</h1>
 <p class="lead">상위 ASIN은 단순 저가 제품이 아님. $80대 Nutrafol, $90대 Viviscal, $50대 MaryRuth’s가 대규모 판매를 만들고 있음.</p>
 <table class="data-table"><thead><tr><th>Brand</th><th>ASIN</th><th>Class</th><th>Price</th><th>Monthly Rev.</th><th>Units</th><th>Rating</th><th>Reviews</th></tr></thead><tbody><tr><td>Nutrafol</td><td>B07QZ5CTTF</td><td>Supplement</td><td>$88.00</td><td>$13.5M</td><td>153K</td><td>4.2</td><td>16K</td></tr><tr><td>MARYRUTH'S</td><td>B0CGKVHHCY</td><td>Supplement</td><td>$52.61</td><td>$11.7M</td><td>157K</td><td>4.5</td><td>18K</td></tr><tr><td>Viviscal</td><td>B085S7SNM3</td><td>Supplement</td><td>$96.92</td><td>$8.3M</td><td>64K</td><td>4.3</td><td>30K</td></tr><tr><td>WEEM</td><td>B08FGZSW8L</td><td>Supplement</td><td>$34.95</td><td>$5.9M</td><td>169K</td><td>4.4</td><td>26K</td></tr><tr><td>Nutrafol</td><td>B00LU4CZP8</td><td>Supplement</td><td>$88.00</td><td>$5.6M</td><td>64K</td><td>4.2</td><td>18K</td></tr><tr><td>BIODANCE</td><td>B0B2RM68G2</td><td>Non-Hair / Adjacent Beauty</td><td>$15.20</td><td>$5.2M</td><td>343K</td><td>4.5</td><td>43K</td></tr><tr><td>Nutrafol</td><td>B00LTZEEGQ</td><td>Supplement</td><td>$87.99</td><td>$5.0M</td><td>57K</td><td>3.9</td><td>6K</td></tr><tr><td>BIO IONIC</td><td>B01J248HWM</td><td>Device / Tool</td><td>$114.00</td><td>$3.9M</td><td>34K</td><td>4.4</td><td>4K</td></tr><tr><td>Nutrafol</td><td>B0B57PZ2B2</td><td>Supplement</td><td>$88.00</td><td>$3.8M</td><td>43K</td><td>4.4</td><td>4K</td></tr><tr><td>TYMO</td><td>B0DP542W7G</td><td>Device / Tool</td><td>$59.99</td><td>$3.4M</td><td>57K</td><td>4.4</td><td>14K</td></tr><tr><td>Nizoral</td><td>B00AINMFAC</td><td>Shampoo / Conditioner</td><td>$15.88</td><td>$3.0M</td><td>189K</td><td>4.6</td><td>110K</td></tr><tr><td>Moroccanoil</td><td>B001AO0WCG</td><td>Hair Care Treatment</td><td>$50.00</td><td>$2.8M</td><td>57K</td><td>4.7</td><td>90K</td></tr></tbody></table>
 <div class="callout">가격 저항보다 중요한 것은 <b>카테고리 언어, 신뢰 구조, 리뷰 자산, 루틴 설계</b>임. 비비탱플러스는 저가 경쟁보다 premium routine positioning을 검토해야 함.</div>
 </section>
 <section class="slide">
-<div class="eyebrow">Insight 04 | Price Architecture</div>
+<div class="kicker">04 | Top Selling ASIN Analysis</div><h2>미국 Hair Supplement 가격 구조는 이미 Premium화됨</h2><div class="eyebrow">Supporting Analysis | Price Architecture</div>
 <h1>미국 Amazon은 Hair Supplement에 월 $40–$90 지불을 이미 받아들이고 있음</h1>
 <p class="lead">Hair Loss 데이터 기준 카테고리별 평균 가격은 비비탱플러스의 MSRP/팩 구성/1개월 루틴 설계에 직접 활용 가능함.</p>
 <table class="data-table"><thead><tr><th>Category</th><th>ASIN Count</th><th>Avg. Price</th><th>Min Price</th><th>Max Price</th></tr></thead><tbody><tr><td>Device / Tool</td><td>2</td><td>$406.98</td><td>$14.97</td><td>$798.99</td></tr><tr><td>Hair Care Treatment</td><td>3</td><td>$25.61</td><td>$22.96</td><td>$29.00</td></tr><tr><td>OTC Minoxidil / Regrowth Drug</td><td>12</td><td>$33.93</td><td>$19.99</td><td>$49.90</td></tr><tr><td>Other</td><td>2</td><td>$30.80</td><td>$4.61</td><td>$57.00</td></tr><tr><td>Scalp Serum / Treatment</td><td>2</td><td>$47.25</td><td>$30.00</td><td>$64.50</td></tr><tr><td>Shampoo / Conditioner</td><td>4</td><td>$27.05</td><td>$15.88</td><td>$39.99</td></tr><tr><td>Supplement</td><td>23</td><td>$49.20</td><td>$7.00</td><td>$96.92</td></tr></tbody></table>
 <div class="callout">미국향 가격 전략은 “한국 공급가 기준 얼마에 팔까”보다, <b>1개월 루틴 / 60–90일 프로그램 / bundle AOV</b> 기준으로 역산해야 함. Supplement는 main revenue driver, 샴푸·앰플·토닉은 routine/bundle/retention driver로 설계하는 것이 더 합리적임.</div>
 </section>
 <section class="slide">
-<div class="eyebrow">Insight 05 | New Entrant Window</div>
+<div class="kicker">05 | Strategic Market Insight</div><h2>신규 브랜드도 가능하지만 Launch Structure가 핵심</h2><div class="eyebrow">Supporting Analysis | New Entrant Window</div>
 <h1>신규 브랜드도 가능하지만, 제품력보다 Launch Structure가 성패를 가름함</h1>
 <p class="lead">Hair Loss Top 48 중 2023년 이후 listing 제품은 19개, 합산 월매출은 $20.4M로 전체의 23.7%임.</p>
 <div class="insight-grid">
@@ -418,14 +451,14 @@ section h1,
 <div class="callout">신규 진입이 불가능한 시장은 아니지만, <b>review velocity, search ranking, PPC burn control, claim compliance, fulfillment</b>가 동시에 맞아야 함. 이 때문에 Phase 1을 단순 마케팅이 아니라 시장 검증 인프라 단계로 설계해야 함.</div>
 </section>
 <section class="slide">
-<div class="eyebrow">Insight 06 | Fulfillment &amp; Execution</div>
+<div class="kicker">05 | Strategic Market Insight</div><h2>FBA 기반 운영 인프라가 Amazon 신뢰 구조를 결정</h2><div class="eyebrow">Supporting Analysis | Fulfillment & Execution</div>
 <h1>상위권 제품은 FBA/AMZ 기반 신뢰 구조가 압도적으로 중요함</h1>
 <p class="lead">Hair Loss Top 48 기준 FBA+AMZ가 대부분의 월매출을 차지함. 이는 초기부터 물류·재고·CS·리뷰 운영이 GTM 안에 포함되어야 한다는 뜻임.</p>
 <table class="data-table"><thead><tr><th>Fulfillment</th><th>ASIN Count</th><th>Monthly Rev.</th><th>Units</th><th>Revenue Share</th></tr></thead><tbody><tr><td>FBA</td><td>31</td><td>$62.8M</td><td>1.2M</td><td>72.7%</td></tr><tr><td>AMZ</td><td>14</td><td>$23.2M</td><td>616K</td><td>26.8%</td></tr><tr><td>FBM</td><td>3</td><td>$401K</td><td>24K</td><td>0.5%</td></tr></tbody></table>
 <div class="callout">Amazon은 listing만 올리는 채널이 아니라 <b>Inventory, Buy Box, FBA, Review, CS, PPC, Ranking</b>이 동시에 돌아가는 운영 시스템임. 이노진의 Phase 1은 Amazon/D2C/B2B를 분리하지 않고 하나의 revenue infrastructure로 설계해야 함.</div>
 </section>
 <section class="slide">
-<div class="eyebrow">Insight 07 | Strategic Translation for Innogene</div>
+<div class="kicker">06 | Innogene Fit & Positioning</div><h2>비비탱플러스와 BallVic의 미국식 역할 재정의</h2><div class="eyebrow">Supporting Analysis | Strategic Translation for Innogene</div>
 <h1>이노진의 미국 기회는 “제품 수출”이 아니라 카테고리 재정의에 있음</h1>
 <div class="two-col">
 <div class="chart-card">
@@ -448,7 +481,7 @@ section h1,
 <div class="big-quote">비비탱플러스는 미국향 Hero Revenue SKU, BallVic는 버리는 브랜드가 아니라 기술 신뢰와 두피 기능성의 근거 자산으로 유지·강화하는 구조가 맞음.</div>
 </section>
 <section class="slide">
-<div class="eyebrow">Insight 08 | Amazon Proof → B2B Expansion</div>
+<div class="kicker">07 | Amazon Proof → B2B Expansion</div><h2>Amazon은 최종 채널이 아니라 B2B 확장용 Proof Engine</h2><div class="eyebrow">Supporting Analysis | Amazon Proof → B2B Expansion</div>
 <h1>Amazon은 최종 채널이 아니라 B2B 확장을 위한 Proof Engine으로 사용해야 함</h1>
 <p class="lead">임원 미팅에서 중요한 메시지는 “Amazon만 하자”가 아니라, Amazon 데이터를 통해 유통 확장을 위한 객관적 레퍼런스를 만든다는 점임.</p>
 <div class="insight-grid">
@@ -460,7 +493,7 @@ section h1,
 <div class="callout">초기 Amazon/D2C 데이터는 단기 매출 이상의 의미를 가짐. 이 데이터가 쌓이면 클리닉, specialty retail, distributor, wholesale account에 제시할 수 있는 <b>미국 시장 검증자료</b>가 됨.</div>
 </section>
 <section class="slide">
-<div class="eyebrow">KPI-Based 3-Year Roadmap | Expanded</div>
+<div class="kicker">08 | KPI-Based 3-Year Roadmap</div><h2>Forecast보다 중요한 것은 Validation Gate 설계</h2><div class="eyebrow">Supporting Analysis | KPI-Based 3-Year Roadmap</div>
 <h1>Forecast는 매출이 아니라 Validation Gate로 설계해야 함</h1>
 <p class="lead">대표 관점에서는 “얼마 벌 수 있나”보다 “어떤 숫자가 나오면 다음 단계로 가도 되는가”가 더 중요함.</p>
 <table class="data-table">
@@ -473,6 +506,7 @@ section h1,
 </table>
 <div class="callout">이 구조는 과장된 TAM 기반 forecast가 아니라, DD에서 확인된 상위 ASIN 매출 구조 대비 아주 작은 점유율을 단계적으로 검증하는 방식임.</div>
 </section>
+
 <section class="slide">
 <div class="kicker">03 | Hair Loss Market: Brand Revenue Concentration</div>
 <h2>Hair Loss 데이터: Nutrafol, MaryRuth’s, Viviscal 등 supplement brands가 시장을 주도</h2>
